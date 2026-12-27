@@ -63,13 +63,15 @@ export async function sendNotification({
     </div>`;
 
   try {
-    await client.resend.emails.send({
+    // The SDK returns a refusal as `error` instead of throwing it.
+    const { error } = await client.resend.emails.send({
       from: client.from,
       to: client.to,
       subject: `[9th Ward] New ${subject}`,
       html,
       ...(replyTo ? { replyTo } : {}),
     });
+    if (error) throw error;
     return true;
   } catch (err) {
     console.error("[resend] send failed:", err);

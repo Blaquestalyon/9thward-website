@@ -285,7 +285,7 @@ Railway build command: `npm run build`. Start: `npm start`.
 2. **`NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` must be stable.** Without it, Next generates a fresh key per build → every deploy invalidates all previously-rendered form components in users' open tabs.
 3. **Hard-reload after every deploy** if you're testing the same tab you had open before. Server-action hashes change per deploy.
 4. **Airtable 404 `NOT_FOUND` means base ID mismatch, not PAT scope.** If it were a PAT issue you'd get 401/403. Debug workflow: swap to `createRecordDetailed`, include `[base=... table=... pat=***XXXX]` in the error surface, compare against the known-good base ID `app3HHnUsEOOvO9ND`.
-5. **Resend is optional.** `sendNotification` in `lib/email` returns early if `RESEND_API_KEY` is unset. Never make form success depend on email delivery.
+5. **Resend is optional.** `sendNotification` in `lib/email` returns early if `RESEND_API_KEY` is unset. Never make form success depend on email delivery. A send that Resend refuses returns `false` and is logged as `[resend] send failed`.
 6. **Every table already has "New" as a Status option.** If a write returns 422 UNKNOWN_FIELD_NAME, the field name in `lib/airtable/write.ts` disagrees with Airtable — fix the write, don't add fields via Airtable UI unless the user asks.
 7. **Domain is `www.9thwardrecording.com`.** Not `9thwardproductions.com` (early planning name). Don't hard-code the old one anywhere.
 8. **Don't use Railway CLI.** User pushes to GitHub; Railway auto-deploys. Hard preference.
