@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  revalidateTag(tag);
+  revalidateTag(tag, { expire: 0 });
   return NextResponse.json({
     revalidated: true,
     tag,

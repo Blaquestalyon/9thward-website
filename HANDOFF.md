@@ -27,7 +27,7 @@ Previous update: **09 Jul 2026 (evening)** — the full 8-page layout redesign i
 | **Hosting** | Railway (auto-deploy on push to `main`) |
 | **Repo on Jay's PC** | `C:\Users\jdavi\Claude\Projects\9thward-website` — in Claude Cowork, Claude works in its own cloud clone and writes finished files here via the desktop bridge; Jay pushes from gitbash |
 | **Local path (Perplexity Computer)** | `/home/user/workspace/9th-ward-site/` |
-| **Framework** | Next.js 15.5.28 (App Router) + TypeScript + Tailwind + shadcn/ui |
+| **Framework** | Next.js 16.5.3 (App Router) + TypeScript + Tailwind + shadcn/ui |
 | **Data** | Airtable base `app3HHnUsEOOvO9ND` ("9th Ward Website" in workspace "144K COLLECTIVE") |
 | **Email** | Resend (optional — falls back gracefully if not configured) |
 | **Package manager** | npm |
@@ -127,7 +127,7 @@ All set in Railway's dashboard, NOT via CLI.
 | `AIRTABLE_PAT` | Airtable personal access token | Starts with `pat`, needs `data.records:read` + `data.records:write` on the "9th Ward Website" base only |
 | `AIRTABLE_BASE_ID` | Airtable base ID | Must be exactly `app3HHnUsEOOvO9ND` (a typo here caused a 404 storm — see §7) |
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL | `https://www.9thwardrecording.com` |
-| `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` | Next 15 server-action encryption key | MUST be stable across deploys or all forms break |
+| `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` | Next.js server-action encryption key | MUST be stable across deploys or all forms break |
 | `REVALIDATE_SECRET` | ISR webhook auth | Used by `/api/revalidate` |
 | `RESEND_API_KEY` | (Optional) email notifications | If unset, `sendNotification` is a no-op — forms still work |
 | `RESEND_FROM`, `RESEND_TO` | (Optional) email routing | Only used when Resend is enabled |
@@ -187,7 +187,7 @@ The `airtable_oauth__pipedream` connector **cannot reliably write string/single-
 
 ## 5. Server actions (the important one)
 
-All form handlers live in `app/actions/forms.ts` as **direct async exports** (Next.js 15 requires this — do NOT wrap them in a `guarded()` HOF, it breaks server-action registration and produces `UnrecognizedActionError` / digest crashes).
+All form handlers live in `app/actions/forms.ts` as **direct async exports** (Next.js requires this — do NOT wrap them in a `guarded()` HOF, it breaks server-action registration and produces `UnrecognizedActionError` / digest crashes).
 
 Pattern for every action:
 
@@ -274,14 +274,14 @@ Railway build command: `npm run build`. Start: `npm start`.
 
 ### Verifying a deploy went out
 1. Wait ~60–90 s after push
-2. Hard-reload the affected page (Cmd/Ctrl+Shift+R) — Next 15 server-action hashes change per deploy, stale tabs throw `UnrecognizedActionError`
+2. Hard-reload the affected page (Cmd/Ctrl+Shift+R) — Next.js server-action hashes change per deploy, stale tabs throw `UnrecognizedActionError`
 3. Check Railway dashboard → Deployments tab if things look wrong
 
 ---
 
 ## 7. Gotchas + hard-won lessons
 
-1. **Never wrap server actions in a helper HOF.** `export const contactAction = guarded(...)` compiles but breaks Next 15's server-action registration → runtime `UnrecognizedActionError`. Always use `export async function contactAction(...)` and inline try/catch. Commit `4b74a95` reverted this mistake.
+1. **Never wrap server actions in a helper HOF.** `export const contactAction = guarded(...)` compiles but breaks Next.js's server-action registration → runtime `UnrecognizedActionError`. Always use `export async function contactAction(...)` and inline try/catch. Commit `4b74a95` reverted this mistake.
 2. **`NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` must be stable.** Without it, Next generates a fresh key per build → every deploy invalidates all previously-rendered form components in users' open tabs.
 3. **Hard-reload after every deploy** if you're testing the same tab you had open before. Server-action hashes change per deploy.
 4. **Airtable 404 `NOT_FOUND` means base ID mismatch, not PAT scope.** If it were a PAT issue you'd get 401/403. Debug workflow: swap to `createRecordDetailed`, include `[base=... table=... pat=***XXXX]` in the error surface, compare against the known-good base ID `app3HHnUsEOOvO9ND`.

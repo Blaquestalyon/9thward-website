@@ -107,7 +107,7 @@ function useIntro() {
 }
 
 export function HeroArt() {
-  const intro = useIntro();
+  const { phase, ref: introRef } = useIntro();
   return (
     <section aria-labelledby="hero-title" className="relative">
       <h1 id="hero-title" className="sr-only">
@@ -117,7 +117,7 @@ export function HeroArt() {
       </h1>
 
       <div
-        data-hero={intro.phase}
+        data-hero={phase}
         className="relative mx-auto w-full max-w-[1920px]"
         style={{ aspectRatio: `${HERO_W} / ${HERO_H}` }}
       >
@@ -130,7 +130,7 @@ export function HeroArt() {
           className="hero-still object-cover"
         />
         <video
-          ref={intro.ref}
+          ref={introRef}
           src="/img/hero-9thward.mp4"
           muted
           playsInline
