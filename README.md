@@ -4,7 +4,7 @@ The official website and electronic press kit (EPK) hub for **9th Ward Productio
 
 Its #1 job is to showcase the roster and the music. Secondary jobs: capture new artist submissions, take booking requests, and field service inquiries. **The site sells nothing — no store, no pricing, no checkout.**
 
-Built with **Next.js 15 (App Router) + TypeScript**, **Tailwind CSS + shadcn/ui** and **Airtable** as the single content + intake backend. Deploys to **Railway** (Node, `output: "standalone"`).
+Built with **Next.js 16 (App Router) + TypeScript**, **Tailwind CSS + shadcn/ui** and **Airtable** as the single content + intake backend. Deploys to **Railway** (Node, `output: "standalone"`).
 
 ---
 
@@ -12,7 +12,7 @@ Built with **Next.js 15 (App Router) + TypeScript**, **Tailwind CSS + shadcn/ui*
 
 | Layer         | Choice                                                        |
 | ------------- | ------------------------------------------------------------- |
-| Framework     | Next.js 15.5.x, App Router, React 19, TypeScript (strict)     |
+| Framework     | Next.js 16.5.x, App Router, React 19, TypeScript (strict)     |
 | Styling       | Tailwind CSS v3, shadcn/ui, CSS custom-property design tokens |
 | Icons         | lucide-react                                                  |
 | Animation     | CSS reveal + ambient effects (reduced-motion aware)           |

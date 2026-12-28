@@ -13,6 +13,8 @@ const nextConfig = {
     ];
   },
   images: {
+    // Next 16 keeps optimized pictures for 4 hours by default, in browsers too.
+    minimumCacheTTL: 60,
     remotePatterns: [
       // Airtable attachment CDNs
       { protocol: "https", hostname: "dl.airtable.com" },
